@@ -37,6 +37,9 @@ coverage/
 **/coverage/
 playwright-report/
 test-results/
+blob-report/
+.playwright/
+playwright/.cache/
 
 # OS and editor noise
 .DS_Store
