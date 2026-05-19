@@ -387,14 +387,28 @@ export function getProjectReviews(project: Project): PendingReview[] {
 
 // ─── Project-specific alerts (filter from all alert pools) ─
 export function getProjectAlerts(projectId: string): Alert[] {
+  const project = PROJECTS.find(p => p.id === projectId);
+  const targetCount = project?.alerts ?? Number.POSITIVE_INFINITY;
   const all = [...ALERTS, ...PMAG_ALERTS, ...MANAGER_ALERTS, ...TECHCOMM_ALERTS];
-  const seen = new Set<string>();
-  return all.filter(a => {
-    if (a.project !== projectId) return false;
-    if (seen.has(a.id)) return false;
-    seen.add(a.id);
-    return true;
-  });
+  const categoryRank: Record<string, number> = {
+    Transmission: 0,
+    Logistics: 1,
+    Procurement: 2,
+    Cost: 3,
+    Schedule: 4,
+    "Data Quality": 5,
+    Quality: 6,
+    Contract: 7,
+  };
+
+  return all
+    .filter(a => a.project === projectId)
+    .sort((a, b) => {
+      const riskDelta = b.riskScore - a.riskScore;
+      if (riskDelta !== 0) return riskDelta;
+      return (categoryRank[a.category] ?? 99) - (categoryRank[b.category] ?? 99);
+    })
+    .slice(0, targetCount);
 }
 
 // ══════════════════════════════════════════════════════════════

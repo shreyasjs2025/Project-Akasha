@@ -42,6 +42,7 @@ import {
 import {
   REVIEW_GROUP_ORDER, ACTION_ICON_MAP,
 } from "./RightPanel";
+import { RiskGauge } from "./RiskGauge";
 
 /* ─── Animation ─── */
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.03, delayChildren: 0.05 } } };
@@ -604,7 +605,7 @@ function AlertsTab({ alerts, projectId }: { alerts: Alert[]; projectId: string }
   }
 
   return (
-    <motion.div variants={stagger} initial="hidden" animate="show" style={{ padding: "6px 10px 10px" }}>
+    <motion.div variants={stagger} initial="hidden" animate="show" style={{ padding: "4px 0", overflowX: "hidden" }}>
       {alerts.map((alert, idx) => {
         const color = getRiskColor(alert.riskScore);
         const SevIcon = alert.riskScore >= 80 ? ErrorOutlineIcon : alert.riskScore >= 60 ? WarningAmberIcon : InfoOutlinedIcon;
@@ -678,7 +679,7 @@ function AlertsTab({ alerts, projectId }: { alerts: Alert[]; projectId: string }
           <motion.div
             key={alert.id}
             variants={fadeUp}
-            className="text-left transition-colors hover:bg-accent/30 group"
+            className="text-left transition-colors hover:bg-accent/30 group cursor-pointer"
             style={{ padding: "10px 14px", overflow: "hidden" }}
           >
             <div className="flex items-center" style={{ gap: "4px", marginBottom: "4px" }}>
@@ -688,11 +689,12 @@ function AlertsTab({ alerts, projectId }: { alerts: Alert[]; projectId: string }
               </span>
             </div>
 
-            <div
-              className="text-left w-full truncate"
-              style={{ fontSize: "11px", fontWeight: 500, color: "var(--foreground)", lineHeight: 1.5, marginBottom: "6px", display: "block" }}
-            >
+            <div style={{ fontSize: "12px", fontWeight: 600, color: "var(--foreground)", lineHeight: 1.45, marginBottom: "4px", wordBreak: "break-word" }}>
               {alert.title}
+            </div>
+
+            <div style={{ fontSize: "10px", color: "var(--muted-foreground)", lineHeight: 1.45, marginBottom: "8px", wordBreak: "break-word" }}>
+              {alert.description}
             </div>
 
             <div className="flex items-center" style={{ gap: "6px" }}>
@@ -703,10 +705,29 @@ function AlertsTab({ alerts, projectId }: { alerts: Alert[]; projectId: string }
               </div>
             </div>
 
+            <div className="flex items-center flex-wrap" style={{ gap: "10px", marginTop: "10px" }}>
+              <RiskGauge score={alert.riskScore} size={40} />
+              <span style={{
+                fontSize: "10px",
+                fontWeight: 500,
+                color: "var(--muted-foreground)",
+                background: "var(--accent)",
+                border: "1px solid var(--border)",
+                borderRadius: "9999px",
+                padding: "3px 10px",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+                maxWidth: "100%",
+              }}>
+                {alert.category}
+              </span>
+            </div>
+
             {/* Inline action buttons — appear on hover */}
             <div
-              className="flex items-center transition-all duration-200 opacity-0 max-h-0 overflow-hidden group-hover:opacity-100 group-hover:max-h-[36px] group-hover:mt-[8px]"
-              style={{ gap: "5px" }}
+              className="flex items-center transition-all duration-200 opacity-0 max-h-0 overflow-hidden group-hover:opacity-100 group-hover:max-h-[40px] group-hover:mt-[10px]"
+              style={{ gap: "6px" }}
             >
               {(() => {
                 const primaryConfig = ACTION_CONFIGS[actions.primary];
@@ -716,39 +737,51 @@ function AlertsTab({ alerts, projectId }: { alerts: Alert[]; projectId: string }
                 return (
                   <>
                     <button
-                      className="flex items-center rounded-md transition-opacity"
+                      className="flex items-center rounded-md transition-all hover:opacity-90"
                       style={{
-                        gap: "3px", padding: "3px 7px", fontSize: "10px", fontWeight: 600,
+                        gap: "4px", padding: "4px 8px", fontSize: "10px", fontWeight: 600,
+                        color: "var(--foreground)", background: "var(--accent)",
+                        border: "1px solid var(--border)", cursor: "pointer",
+                        whiteSpace: "nowrap", lineHeight: 1,
+                      }}
+                      onClick={(e) => { e.stopPropagation(); }}
+                    >
+                      <RateReviewOutlinedIcon style={{ fontSize: 11 }} />
+                      <span>Review</span>
+                    </button>
+                    <button
+                      className="flex items-center rounded-md transition-all hover:opacity-90"
+                      style={{
+                        gap: "4px", padding: "4px 8px", fontSize: "10px", fontWeight: 600,
                         color: primaryConfig.color, background: primaryConfig.bgColor,
                         border: `1px solid ${primaryConfig.borderColor}`, cursor: "pointer",
                         whiteSpace: "nowrap", lineHeight: 1,
                       }}
                       onClick={(e) => { e.stopPropagation(); }}
-                      onMouseEnter={(e) => { e.currentTarget.style.opacity = "0.85"; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.opacity = "1"; }}
                     >
-                      <PrimaryIcon style={{ fontSize: 10 }} />
+                      <PrimaryIcon style={{ fontSize: 11 }} />
                       <span>{primaryConfig.label}</span>
                     </button>
                     <button
-                      className="flex items-center rounded-md transition-opacity"
+                      className="flex items-center rounded-md transition-all hover:opacity-90"
                       style={{
-                        gap: "3px", padding: "3px 7px", fontSize: "10px", fontWeight: 600,
+                        gap: "4px", padding: "4px 8px", fontSize: "10px", fontWeight: 600,
                         color: secondaryConfig.color, background: secondaryConfig.bgColor,
                         border: `1px solid ${secondaryConfig.borderColor}`, cursor: "pointer",
                         whiteSpace: "nowrap", lineHeight: 1,
                       }}
                       onClick={(e) => { e.stopPropagation(); }}
-                      onMouseEnter={(e) => { e.currentTarget.style.opacity = "0.85"; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.opacity = "1"; }}
                     >
-                      <SecondaryIcon style={{ fontSize: 10 }} />
+                      <SecondaryIcon style={{ fontSize: 11 }} />
                       <span>{secondaryConfig.label}</span>
                     </button>
                   </>
                 );
               })()}
             </div>
+            {idx < alerts.length - 1 && (
+              <div style={{ height: "1px", background: "var(--divider-line)", marginTop: "14px" }} />
+            )}
           </motion.div>
         );
       })}
