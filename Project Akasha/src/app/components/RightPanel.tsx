@@ -46,7 +46,7 @@ import { useIsTablet } from "./useMediaQuery";
 import type { ProjectStatus } from "./data";
 
 import {
-  PROJECTS, ALERTS, DPR_DATA, RECENT_ACTIVITY, STATUS_MAP,
+  PROJECTS, ALERTS, DPR_DATA, RECENT_ACTIVITY, STATUS_MAP, RISK_SCORE_MATRIX,
   type ModuleId, type Persona, type Project, type Alert as AlertType, type DPRRecord,
   getConfidenceColor, getRiskColor, budgetPercent,
   getPersonaAlerts,
@@ -1638,6 +1638,101 @@ type ProjectSortField = "status" | "name" | "completion" | "spi";
 type ProjectSortDir = "asc" | "desc";
 type ProjectStatusFilter = "all" | ProjectStatus;
 
+function getProjectRiskMatrix(project: Project) {
+  const key = project.cluster.toLowerCase();
+  return RISK_SCORE_MATRIX.find(item =>
+    item.project.toLowerCase().includes(key) ||
+    project.name.toLowerCase().includes(item.project.toLowerCase().split(" ")[0])
+  ) || RISK_SCORE_MATRIX.find(item => item.shortName === "KAR")!;
+}
+
+function getProjectCode(project: Project, fallback: string) {
+  if (project.cluster === "Tamil Nadu") return "TN";
+  return fallback || project.cluster.slice(0, 3).toUpperCase();
+}
+
+function ProjectRiskometer({ score, label, Icon, wide = false }: { score: number; label: string; Icon: React.ElementType; wide?: boolean }) {
+  const normalized = Math.max(0, Math.min(10, score));
+  const color = getRiskColor(normalized * 10);
+  const size = 48;
+  const cx = size / 2;
+  const cy = size / 2 + 2;
+  const r = size / 2 - 5;
+  const strokeW = 4;
+
+  const arcPath = (startDeg: number, endDeg: number) => {
+    const start = Math.PI - (startDeg * Math.PI) / 180;
+    const end = Math.PI - (endDeg * Math.PI) / 180;
+    const x1 = cx + r * Math.cos(start);
+    const y1 = cy - r * Math.sin(start);
+    const x2 = cx + r * Math.cos(end);
+    const y2 = cy - r * Math.sin(end);
+    const large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+    return `M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2}`;
+  };
+
+  const needleAngle = Math.PI - ((normalized / 10) * 180 * Math.PI) / 180;
+  const needleLen = r - 3;
+  const nx = cx + needleLen * Math.cos(needleAngle);
+  const ny = cy - needleLen * Math.sin(needleAngle);
+
+  return (
+    <div className="rounded-lg border" style={{ gridColumn: wide ? "1 / -1" : undefined, minWidth: 0, padding: "8px", background: wide ? "color-mix(in oklab, var(--accent) 70%, transparent)" : "var(--el-inner)", borderColor: wide ? `${color}35` : "var(--border)" }}>
+      <div className="flex items-center justify-between" style={{ marginBottom: "6px", gap: "6px" }}>
+        <span className="flex items-center min-w-0" style={{ gap: "4px", fontSize: "9px", fontWeight: 700, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: 0 }}>
+          <Icon style={{ fontSize: 11, color, flexShrink: 0 }} />
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
+        </span>
+        <span style={{ fontSize: "11px", fontWeight: 800, fontFamily: "var(--font-mono)", color }}>{normalized.toFixed(1)}</span>
+      </div>
+      <div className="flex items-center justify-center">
+        <svg width={size} height={size / 2 + 8} viewBox={`0 0 ${size} ${size / 2 + 8}`} aria-hidden="true">
+          <path d={arcPath(0, 180)} fill="none" stroke="var(--border)" strokeWidth={strokeW} strokeLinecap="round" />
+          <path d={arcPath(0, normalized / 10 * 180)} fill="none" stroke={color} strokeWidth={strokeW} strokeLinecap="round" />
+          <line x1={cx} y1={cy} x2={nx} y2={ny} stroke={color} strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx={cx} cy={cy} r="2" fill={color} />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function ProjectRiskAccordionContent({ project }: { project: Project }) {
+  const risk = getProjectRiskMatrix(project);
+  const code = getProjectCode(project, risk.shortName);
+  const metrics = [
+    { label: "Overall", score: risk.overall, Icon: ShieldIcon, wide: true },
+    { label: "Budget", score: risk.budget, Icon: AccountBalanceIcon },
+    { label: "Schedule", score: risk.schedule, Icon: ScheduleIcon },
+    { label: "Logistics", score: risk.logistics, Icon: LocalShippingIcon },
+    { label: "Technical", score: risk.technical, Icon: BoltIcon },
+  ];
+
+  return (
+    <div style={{ padding: "0 12px 12px" }}>
+      <div className="rounded-lg border" style={{ padding: "10px", background: "color-mix(in oklab, var(--card) 82%, transparent)", borderColor: "var(--border)" }}>
+        <div className="flex items-center justify-between" style={{ gap: "10px", marginBottom: "10px" }}>
+          <div className="min-w-0">
+            <div className="flex items-center" style={{ gap: "7px" }}>
+              <span style={{ fontSize: "11px", fontWeight: 800, color: "var(--foreground)", fontFamily: "var(--font-mono)" }}>{code}</span>
+              <span style={{ fontSize: "10px", color: "var(--muted-foreground)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{risk.project}</span>
+            </div>
+            <div style={{ fontSize: "9px", color: "var(--muted-foreground)", marginTop: "3px" }}>Multi-dimensional risk profile</div>
+          </div>
+          <span style={{ fontSize: "9px", fontWeight: 700, color: getRiskColor(risk.overall * 10), background: `${getRiskColor(risk.overall * 10)}18`, border: `1px solid ${getRiskColor(risk.overall * 10)}30`, borderRadius: "999px", padding: "3px 7px", whiteSpace: "nowrap" }}>
+            Risk {risk.overall.toFixed(1)}/10
+          </span>
+        </div>
+        <div className="grid" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "7px" }}>
+          {metrics.map(metric => (
+            <ProjectRiskometer key={metric.label} {...metric} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectListPanel({ onSelectProject, selectedProjectId, onCollapseRight }: {
   onSelectProject?: (id: string) => void;
   selectedProjectId?: string | null;
@@ -1650,6 +1745,7 @@ export function ProjectListPanel({ onSelectProject, selectedProjectId, onCollaps
   const [sortDir, setSortDir] = useState<ProjectSortDir>("desc");
   const [filterOpen, setFilterOpen] = useState(false);
   const [searchMode, setSearchMode] = useState(false);
+  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
   const filterRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -1692,6 +1788,12 @@ export function ProjectListPanel({ onSelectProject, selectedProjectId, onCollaps
     for (const p of PROJECTS) counts[p.status] = (counts[p.status] || 0) + 1;
     return counts;
   }, []);
+
+  useEffect(() => {
+    if (expandedProjectId && !filtered.some(project => project.id === expandedProjectId)) {
+      setExpandedProjectId(null);
+    }
+  }, [expandedProjectId, filtered]);
 
   const statusTabs: { key: ProjectStatusFilter; label: string; Icon: React.ElementType; color: string }[] = [
     { key: "all", label: "All", Icon: FolderIcon, color: "var(--foreground)" },
@@ -1933,48 +2035,102 @@ export function ProjectListPanel({ onSelectProject, selectedProjectId, onCollaps
               const sm = STATUS_MAP[p.status];
               const Icon = STATUS_ICON_MAP[p.status];
               const isSelected = selectedProjectId === p.id;
+              const isExpanded = expandedProjectId === p.id;
               return (
                 <motion.div
                   key={p.id}
                   variants={rpStaggerItem}
-                  className="group cursor-pointer transition-colors"
+                  className="group transition-colors"
                   style={{
-                    padding: "10px 12px",
                     borderBottom: idx < filtered.length - 1 ? "1px solid var(--border)" : "none",
-                    background: isSelected ? "var(--accent)" : "transparent",
+                    background: isSelected || isExpanded ? "var(--accent)" : "transparent",
                   }}
-                  onClick={() => onSelectProject?.(p.id)}
-                  onMouseEnter={e => { if (!isSelected) e.currentTarget.style.background = "var(--accent)"; }}
-                  onMouseLeave={e => { if (!isSelected) e.currentTarget.style.background = "transparent"; }}
                 >
-                  {/* Single row: Status icon + Name + Completion + Alerts */}
-                  <div className="flex items-center" style={{ gap: "8px" }}>
-                    <Icon style={{ fontSize: 14, color: sm.color, flexShrink: 0 }} />
-                    <span style={{
-                      fontSize: "12px",
-                      fontWeight: isSelected ? 600 : 500,
-                      color: "var(--foreground)",
-                      flex: 1,
-                      minWidth: 0,
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}>
-                      {p.name}
-                    </span>
-                    <span style={{
-                      fontSize: "11px", fontFamily: "var(--font-mono)", fontWeight: 600,
-                      color: sm.color, flexShrink: 0,
-                    }}>
-                      {p.completion}%
-                    </span>
-                    {p.alerts > 0 && (
-                      <span className="flex items-center shrink-0" style={{ gap: "2px" }}>
-                        <NotificationsActiveIcon style={{ fontSize: 10, color: "#F59E0B" }} />
-                        <span style={{ fontSize: "10px", fontFamily: "var(--font-mono)", fontWeight: 600, color: "#F59E0B" }}>{p.alerts}</span>
+                  <div className="flex items-center" style={{ padding: "10px 10px 10px 12px", gap: "6px" }}>
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedProjectId(prev => prev === p.id ? null : p.id)}
+                      className="flex items-center min-w-0 transition-colors"
+                      style={{
+                        flex: 1,
+                        gap: "8px",
+                        border: "none",
+                        background: "transparent",
+                        cursor: "pointer",
+                        padding: 0,
+                        textAlign: "left",
+                      }}
+                    >
+                      <Icon style={{ fontSize: 14, color: sm.color, flexShrink: 0 }} />
+                      <span style={{
+                        fontSize: "12px",
+                        fontWeight: isSelected || isExpanded ? 650 : 500,
+                        color: "var(--foreground)",
+                        flex: 1,
+                        minWidth: 0,
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}>
+                        {p.name}
                       </span>
+                      <span style={{
+                        fontSize: "11px", fontFamily: "var(--font-mono)", fontWeight: 650,
+                        color: sm.color, flexShrink: 0,
+                      }}>
+                        {p.completion}%
+                      </span>
+                      {p.alerts > 0 && (
+                        <span className="flex items-center shrink-0" style={{ gap: "2px" }}>
+                          <NotificationsActiveIcon style={{ fontSize: 10, color: "#F59E0B" }} />
+                          <span style={{ fontSize: "10px", fontFamily: "var(--font-mono)", fontWeight: 650, color: "#F59E0B" }}>{p.alerts}</span>
+                        </span>
+                      )}
+                      {isExpanded ? (
+                        <KeyboardArrowUpIcon style={{ fontSize: 16, color: "var(--muted-foreground)", flexShrink: 0 }} />
+                      ) : (
+                        <KeyboardArrowDownIcon style={{ fontSize: 16, color: "var(--muted-foreground)", flexShrink: 0 }} />
+                      )}
+                    </button>
+                    {onSelectProject && (
+                      <Tip label="Open project" side="left">
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onSelectProject(p.id);
+                          }}
+                          className="flex items-center justify-center rounded-md transition-colors hover:bg-accent/60"
+                          style={{
+                            width: "26px",
+                            height: "26px",
+                            border: "1px solid var(--border)",
+                            background: isSelected ? `${sm.color}14` : "var(--el-inner)",
+                            color: isSelected ? sm.color : "var(--muted-foreground)",
+                            cursor: "pointer",
+                            flexShrink: 0,
+                          }}
+                        >
+                          <KeyboardTabIcon style={{ fontSize: 13 }} />
+                        </button>
+                      </Tip>
                     )}
                   </div>
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        key={`${p.id}-risk`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22, ease: [0.25, 0.1, 0.25, 1] }}
+                        style={{ overflow: "hidden" }}
+                      >
+                        <ProjectRiskAccordionContent project={p} />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </motion.div>
               );
             })}
