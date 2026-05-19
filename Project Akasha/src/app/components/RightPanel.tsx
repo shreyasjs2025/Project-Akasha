@@ -1617,11 +1617,11 @@ function getProjectCode(project: Project, fallback: string) {
 function ProjectRiskometer({ score, label, Icon, wide = false }: { score: number; label: string; Icon: React.ElementType; wide?: boolean }) {
   const normalized = Math.max(0, Math.min(10, score));
   const color = getRiskColor(normalized * 10);
-  const size = 48;
+  const size = 38;
   const cx = size / 2;
-  const cy = size / 2 + 2;
+  const cy = size / 2 + 1;
   const r = size / 2 - 5;
-  const strokeW = 4;
+  const strokeW = 3.5;
 
   const arcPath = (startDeg: number, endDeg: number) => {
     const start = Math.PI - (startDeg * Math.PI) / 180;
@@ -1635,26 +1635,39 @@ function ProjectRiskometer({ score, label, Icon, wide = false }: { score: number
   };
 
   const needleAngle = Math.PI - ((normalized / 10) * 180 * Math.PI) / 180;
-  const needleLen = r - 3;
+  const needleLen = r - 2.5;
   const nx = cx + needleLen * Math.cos(needleAngle);
   const ny = cy - needleLen * Math.sin(needleAngle);
 
   return (
-    <div className="rounded-lg border" style={{ gridColumn: wide ? "1 / -1" : undefined, minWidth: 0, padding: "8px", background: wide ? "color-mix(in oklab, var(--accent) 70%, transparent)" : "var(--el-inner)", borderColor: wide ? `${color}35` : "var(--border)" }}>
-      <div className="flex items-center justify-between" style={{ marginBottom: "6px", gap: "6px" }}>
-        <span className="flex items-center min-w-0" style={{ gap: "4px", fontSize: "9px", fontWeight: 700, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: 0 }}>
-          <Icon style={{ fontSize: 11, color, flexShrink: 0 }} />
-          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
-        </span>
-        <span style={{ fontSize: "11px", fontWeight: 800, fontFamily: "var(--font-mono)", color }}>{normalized.toFixed(1)}</span>
-      </div>
-      <div className="flex items-center justify-center">
-        <svg width={size} height={size / 2 + 8} viewBox={`0 0 ${size} ${size / 2 + 8}`} aria-hidden="true">
+    <div
+      className="rounded-md"
+      style={{
+        gridColumn: wide ? "1 / -1" : undefined,
+        minWidth: 0,
+        minHeight: "48px",
+        padding: "8px 9px",
+        background: wide ? `${color}10` : "color-mix(in oklab, var(--el-inner) 88%, transparent)",
+        border: `1px solid ${wide ? `${color}34` : "var(--border)"}`,
+        display: "flex",
+        alignItems: "center",
+        gap: "8px",
+      }}
+    >
+      <svg width={size} height={size / 2 + 7} viewBox={`0 0 ${size} ${size / 2 + 7}`} aria-hidden="true" style={{ flexShrink: 0, overflow: "visible" }}>
           <path d={arcPath(0, 180)} fill="none" stroke="var(--border)" strokeWidth={strokeW} strokeLinecap="round" />
           <path d={arcPath(0, normalized / 10 * 180)} fill="none" stroke={color} strokeWidth={strokeW} strokeLinecap="round" />
           <line x1={cx} y1={cy} x2={nx} y2={ny} stroke={color} strokeWidth="1.4" strokeLinecap="round" />
           <circle cx={cx} cy={cy} r="2" fill={color} />
-        </svg>
+      </svg>
+      <div className="min-w-0" style={{ flex: 1 }}>
+        <div className="flex items-center min-w-0" style={{ gap: "5px", fontSize: "9px", fontWeight: 750, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: 0 }}>
+          <Icon style={{ fontSize: 11, color, flexShrink: 0 }} aria-hidden="true" />
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
+        </div>
+        <div style={{ marginTop: "2px", fontSize: "12px", fontWeight: 850, fontFamily: "var(--font-mono)", color, fontVariantNumeric: "tabular-nums" }}>
+          {normalized.toFixed(1)}
+        </div>
       </div>
     </div>
   );
@@ -1671,25 +1684,22 @@ function ProjectRiskAccordionContent({ project }: { project: Project }) {
     { label: "Technical", score: risk.technical, Icon: BoltIcon },
   ];
 
+  const overallColor = getRiskColor(risk.overall * 10);
+
   return (
     <div style={{ padding: "0 12px 12px" }}>
-      <div className="rounded-lg border" style={{ padding: "10px", background: "color-mix(in oklab, var(--card) 82%, transparent)", borderColor: "var(--border)" }}>
-        <div className="flex items-center justify-between" style={{ gap: "10px", marginBottom: "10px" }}>
-          <div className="min-w-0">
-            <div className="flex items-center" style={{ gap: "7px" }}>
-              <span style={{ fontSize: "11px", fontWeight: 800, color: "var(--foreground)", fontFamily: "var(--font-mono)" }}>{code}</span>
-              <span style={{ fontSize: "10px", color: "var(--muted-foreground)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{risk.project}</span>
-            </div>
-            <div style={{ fontSize: "9px", color: "var(--muted-foreground)", marginTop: "3px" }}>Multi-dimensional risk profile</div>
+      <div style={{ paddingTop: "8px", borderTop: "1px solid var(--border)" }}>
+        <div className="flex items-center justify-between" style={{ gap: "10px", marginBottom: "8px" }}>
+          <div className="flex items-center min-w-0" style={{ gap: "8px" }}>
+            <span style={{ fontSize: "11px", fontWeight: 850, color: "var(--foreground)", fontFamily: "var(--font-mono)", flexShrink: 0 }}>{code}</span>
+            <span style={{ fontSize: "10px", color: "var(--muted-foreground)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{risk.project}</span>
           </div>
-          <span style={{ fontSize: "9px", fontWeight: 700, color: getRiskColor(risk.overall * 10), background: `${getRiskColor(risk.overall * 10)}18`, border: `1px solid ${getRiskColor(risk.overall * 10)}30`, borderRadius: "999px", padding: "3px 7px", whiteSpace: "nowrap" }}>
-            Risk {risk.overall.toFixed(1)}/10
+          <span style={{ fontSize: "9px", fontWeight: 750, color: overallColor, background: `${overallColor}14`, border: `1px solid ${overallColor}30`, borderRadius: "999px", padding: "3px 7px", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+            {risk.overall.toFixed(1)}/10
           </span>
         </div>
         <div className="grid" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "7px" }}>
-          {metrics.map(metric => (
-            <ProjectRiskometer key={metric.label} {...metric} />
-          ))}
+          {metrics.map(metric => <ProjectRiskometer key={metric.label} {...metric} />)}
         </div>
       </div>
     </div>
@@ -2013,6 +2023,7 @@ export function ProjectListPanel({ onSelectProject, selectedProjectId, onCollaps
                     <button
                       type="button"
                       aria-expanded={isExpanded}
+                      aria-label={`${isExpanded ? "Collapse" : "Expand"} ${p.name} Risk Metrics`}
                       onClick={() => setExpandedProjectId(prev => prev === p.id ? null : p.id)}
                       className="flex items-center min-w-0 transition-colors"
                       style={{
@@ -2060,6 +2071,7 @@ export function ProjectListPanel({ onSelectProject, selectedProjectId, onCollaps
                       <Tip label="Open project" side="left">
                         <button
                           type="button"
+                          aria-label={`Open ${p.name}`}
                           onClick={(event) => {
                             event.stopPropagation();
                             onSelectProject(p.id);

@@ -390,8 +390,8 @@ function NodeGlyph({ node, focused }: { node: TransmissionNode; focused: boolean
     const inner = `${node.x},${node.y - size * 0.58} ${node.x - size * 0.58},${node.y + size * 0.48} ${node.x + size * 0.58},${node.y + size * 0.48}`;
     return (
       <>
-        <polygon points={points} fill="var(--surface-panel)" stroke={style.color} strokeWidth="3.5" />
-        <polygon points={inner} fill={style.color} stroke="color-mix(in oklab, var(--surface-panel) 82%, white)" strokeWidth="2" />
+        <polygon points={points} fill="rgba(255,255,255,0.92)" stroke={style.color} strokeWidth="4" />
+        <polygon points={inner} fill={style.color} stroke="rgba(255,255,255,0.85)" strokeWidth="2" />
         <path d={`M ${node.x - 5} ${node.y + 13} L ${node.x + 1} ${node.y - 4} L ${node.x - 10} ${node.y - 1} L ${node.x + 4} ${node.y - 22} L ${node.x - 1} ${node.y - 6} L ${node.x + 10} ${node.y - 9} Z`} fill="none" stroke="white" strokeWidth="2.5" strokeLinejoin="round" />
       </>
     );
@@ -399,7 +399,7 @@ function NodeGlyph({ node, focused }: { node: TransmissionNode; focused: boolean
 
   return (
     <>
-      <circle cx={node.x} cy={node.y} r={size} fill="var(--surface-panel)" stroke={style.color} strokeWidth="3.5" />
+      <circle cx={node.x} cy={node.y} r={size} fill="rgba(255,255,255,0.94)" stroke={style.color} strokeWidth="4" />
       <circle cx={node.x} cy={node.y} r={size - 10} fill={style.color} />
       <path d={`M ${node.x - 8} ${node.y + 10} L ${node.x + 1} ${node.y - 4} L ${node.x - 9} ${node.y - 3} L ${node.x + 4} ${node.y - 18} L ${node.x} ${node.y - 5} L ${node.x + 11} ${node.y - 6} Z`} fill="none" stroke="white" strokeWidth="2.8" strokeLinejoin="round" />
     </>
@@ -481,30 +481,26 @@ export function TransmissionNetworkGraph({ project }: { project: Project }) {
         minHeight: 0,
         position: "relative",
         overflow: "hidden",
-        background: "linear-gradient(180deg, color-mix(in oklab, var(--surface-panel) 94%, var(--background)), var(--el-chrome))",
-        border: "1px solid var(--el-border)",
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04), 0 18px 40px rgba(0,0,0,0.10)",
+        background: "linear-gradient(180deg, var(--card), var(--el-chrome))",
+        border: "1px solid var(--card-border)",
       }}
     >
-      <div style={{ position: "absolute", inset: "0", backgroundImage: "radial-gradient(circle at 1px 1px, rgba(148,163,184,0.18) 1px, transparent 0)", backgroundSize: "28px 28px", opacity: 0.22 }} />
-      <div style={{ position: "absolute", inset: "0", background: "linear-gradient(135deg, rgba(11,116,176,0.08), transparent 34%, rgba(189,56,97,0.05))" }} />
+      <div style={{ position: "absolute", inset: "0", backgroundImage: "radial-gradient(circle at 1px 1px, rgba(148,163,184,0.20) 1px, transparent 0)", backgroundSize: "28px 28px", opacity: 0.35 }} />
 
-      <div style={{ position: "absolute", top: "12px", left: "14px", right: "14px", zIndex: 5, display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px" }}>
-        <div style={{ minWidth: 0, padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px", background: "color-mix(in oklab, var(--surface-overlay) 82%, transparent)", backdropFilter: "blur(12px)", boxShadow: "0 10px 24px rgba(0,0,0,0.10)" }}>
+      <div style={{ position: "absolute", top: "16px", left: "18px", right: "18px", zIndex: 5, display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px" }}>
+        <div>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-            <span style={{ width: "24px", height: "24px", borderRadius: "6px", display: "inline-flex", alignItems: "center", justifyContent: "center", background: "var(--accent)", border: "1px solid var(--border)", flexShrink: 0 }}>
-              <ElectricBoltIcon style={{ fontSize: 15, color: "#10B981" }} />
-            </span>
-            <h3 style={{ margin: 0, fontSize: "13px", fontWeight: 800, color: "var(--foreground)", letterSpacing: 0 }}>Transmission Line Readiness</h3>
+            <ElectricBoltIcon style={{ fontSize: 18, color: "#10B981" }} />
+            <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 800, color: "var(--foreground)" }}>Transmission Line Readiness</h3>
           </div>
-          <div style={{ fontSize: "10px", color: "var(--muted-foreground)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "360px" }}>
+          <div style={{ fontSize: "11px", color: "var(--muted-foreground)" }}>
             {project.name} evacuation dependency map
           </div>
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", justifyContent: "flex-end", padding: "6px", border: "1px solid var(--border)", borderRadius: "8px", background: "color-mix(in oklab, var(--surface-overlay) 76%, transparent)", backdropFilter: "blur(12px)", boxShadow: "0 10px 24px rgba(0,0,0,0.08)" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "flex-end" }}>
           {Object.entries(STATUS_STYLE).map(([key, value]) => (
-            <div key={key} style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "10px", fontWeight: 700, color: "var(--muted-foreground)", background: "var(--el-inner)", border: "1px solid var(--border)", padding: "4px 7px", borderRadius: "6px" }}>
-              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: value.color, boxShadow: `0 0 8px ${value.color}66` }} />
+            <div key={key} style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "10px", fontWeight: 700, color: "var(--muted-foreground)", background: "var(--el-inner)", border: "1px solid var(--border)", padding: "5px 8px", borderRadius: "999px" }}>
+              <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: value.color, boxShadow: `0 0 12px ${value.color}` }} />
               {value.label}
             </div>
           ))}
@@ -523,10 +519,6 @@ export function TransmissionNetworkGraph({ project }: { project: Project }) {
           alignItems: "center",
           justifyContent: "center",
           overflow: "hidden",
-          borderRadius: "10px",
-          border: "1px solid var(--border)",
-          background: "color-mix(in oklab, var(--el-map) 88%, var(--card))",
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.035), inset 0 0 0 1px rgba(255,255,255,0.02)",
         }}
       >
       <svg
@@ -587,10 +579,10 @@ export function TransmissionNetworkGraph({ project }: { project: Project }) {
           return (
             <g key={line.id}>
               {focused && (
-                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={style.line} strokeWidth="14" strokeLinecap="round" opacity="0.16" filter="url(#line-glow)" />
+                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={style.line} strokeWidth="16" strokeLinecap="round" opacity="0.22" filter="url(#line-glow)" />
               )}
               {hovered && (
-                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={style.line} strokeWidth="20" strokeLinecap="round" opacity="0.14" filter="url(#line-glow)" />
+                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={style.line} strokeWidth="22" strokeLinecap="round" opacity="0.18" filter="url(#line-glow)" />
               )}
               <line
                 x1={a.x}
@@ -616,10 +608,9 @@ export function TransmissionNetworkGraph({ project }: { project: Project }) {
                 onMouseMove={() => setHover({ kind: "line", id: line.id })}
               />
               <g pointerEvents="none" transform={`translate(${mid.x}, ${mid.y}) rotate(${lineAngle(line)})`}>
-                <rect x="-51" y="-12" width="102" height="24" rx="6" fill="var(--surface-panel)" stroke="var(--border)" opacity="0.94" />
-                <rect x="-46" y="-7" width="5" height="14" rx="2.5" fill={style.color} />
-                <text x="-17" y="3" textAnchor="middle" fontSize="8.5" fontWeight="850" fill="var(--foreground)">{line.status === "bidding" ? "Bidding" : style.label}</text>
-                <text x="26" y="3" textAnchor="middle" fontSize="8.5" fontWeight="750" fill="var(--muted-foreground)">{line.readiness}% | {line.label}</text>
+                <rect x="-54" y="-13" width="108" height="26" rx="13" fill="var(--card)" stroke={style.color} opacity="0.96" />
+                <text x="-16" y="-1" textAnchor="middle" fontSize="9" fontWeight="900" fill={style.color}>{line.status === "bidding" ? "Bidding" : style.label}</text>
+                <text x="27" y="9" textAnchor="middle" fontSize="9" fontWeight="800" fill="var(--muted-foreground)">{line.readiness}% | {line.label}</text>
               </g>
             </g>
           );
@@ -636,13 +627,13 @@ export function TransmissionNetworkGraph({ project }: { project: Project }) {
               onMouseMove={() => setHover({ kind: "node", id: node.id })}
               opacity={focused || hovered ? 1 : 0.86}
             >
-              {(focused || hovered) && <circle cx={node.x} cy={node.y} r={hovered ? "66" : "56"} fill={style.color} opacity={hovered ? "0.14" : "0.09"} filter="url(#line-glow)" />}
+              {(focused || hovered) && <circle cx={node.x} cy={node.y} r={hovered ? "68" : "58"} fill={style.color} opacity={hovered ? "0.18" : "0.12"} filter="url(#line-glow)" />}
               <NodeGlyph node={node} focused={focused} />
-              <rect x={node.x - 21} y={node.y - (node.type === "hvdc" ? 52 : 61)} width="42" height="18" rx="6" fill="var(--surface-panel)" stroke="var(--border)" />
-              <text x={node.x} y={node.y - (node.type === "hvdc" ? 39.5 : 48.5)} textAnchor="middle" fontSize="8.5" fontWeight="850" fill={style.color}>{node.type === "hvdc" ? "HVDC" : "SUB"}</text>
-              <text x={node.x} y={node.y + (node.type === "hvdc" ? 57 : 71)} textAnchor="middle" fontSize="12" fontWeight="850" fill="var(--foreground)">{node.shortName}</text>
-              <rect x={node.x - 41} y={node.y + (node.type === "hvdc" ? 64 : 78)} width="82" height="20" rx="6" fill="var(--surface-panel)" stroke="var(--border)" opacity="0.96" />
-              <text x={node.x} y={node.y + (node.type === "hvdc" ? 77.5 : 91.5)} textAnchor="middle" fontSize="8.5" fontWeight="850" fill={style.color}>{node.readiness}% {node.status === "bidding" ? "Bidding" : style.label}</text>
+              <rect x={node.x - 22} y={node.y - (node.type === "hvdc" ? 53 : 62)} width="44" height="19" rx="4" fill="#7C3AED" />
+              <text x={node.x} y={node.y - (node.type === "hvdc" ? 40 : 49)} textAnchor="middle" fontSize="9" fontWeight="900" fill="white">{node.type === "hvdc" ? "HVDC" : "SUB"}</text>
+              <text x={node.x} y={node.y + (node.type === "hvdc" ? 58 : 72)} textAnchor="middle" fontSize="13" fontWeight="900" fill="var(--foreground)">{node.shortName}</text>
+              <rect x={node.x - 43} y={node.y + (node.type === "hvdc" ? 65 : 79)} width="86" height="21" rx="10" fill="var(--card)" stroke={style.color} opacity="0.96" />
+              <text x={node.x} y={node.y + (node.type === "hvdc" ? 79 : 93)} textAnchor="middle" fontSize="9" fontWeight="900" fill={style.color}>{node.readiness}% {node.status === "bidding" ? "Bidding" : style.label}</text>
             </g>
           );
         })}
