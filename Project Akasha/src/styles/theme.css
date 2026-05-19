@@ -1,0 +1,1647 @@
+/* ══════════════════════════════════════════════════════════════
+   Adani Akasha — Dark-mode glass-panel theme
+   Gradient brand: #0B74B0 → #75479C → #BD3861
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Tailwind v4 theme tokens ── */
+@theme {
+  --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+/* ── Root-level custom properties (element tokens) ── */
+:root {
+  /* Fonts (also available via var()) */
+  --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Core palette */
+  --background: #0F0F13;
+  --foreground: #FAFAFA;
+  --muted: #27272A;
+  --muted-foreground: rgba(255, 255, 255, 0.5);
+  --border: rgba(255, 255, 255, 0.10);
+  --input: rgba(255, 255, 255, 0.10);
+  --ring: #0B74B0;
+
+  /* Brand */
+  --primary: #0B74B0;
+  --primary-foreground: #FAFAFA;
+  --secondary: #27272A;
+  --secondary-foreground: rgba(255, 255, 255, 0.65);
+  --accent: rgba(255, 255, 255, 0.08);
+  --accent-foreground: #FAFAFA;
+
+  /* Destructive */
+  --destructive: #EF4444;
+  --destructive-foreground: #FAFAFA;
+
+  /* Card / Popover */
+  --card: #1A1A1A;
+  --card-foreground: #FAFAFA;
+  --popover: #1A1A1A;
+  --popover-foreground: #FAFAFA;
+
+  /* ── Element-level tokens (glass panels) ── */
+  --el-base: #141418;
+  --el-chrome: #161619;
+  --el-inner: rgba(255, 255, 255, 0.04);
+  --el-border: rgba(255, 255, 255, 0.08);
+
+  /* Map tokens */
+  --el-map: #0D0D11;
+  --el-map-grid: rgba(255, 255, 255, 0.04);
+  --el-map-country-fill: rgba(255, 255, 255, 0.06);
+  --el-map-country-stroke: rgba(255, 255, 255, 0.10);
+  --el-map-country-hover: rgba(255, 255, 255, 0.18);
+  --el-map-text-shadow: 0 0 10px rgba(0,0,0,0.9), 0 1px 4px rgba(0,0,0,0.95), 0 0 20px rgba(0,0,0,0.6);
+  --el-map-text-shadow-sm: 0 0 8px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.85);
+  --el-map-text-shadow-lg: 0 0 12px rgba(0,0,0,0.9), 0 2px 6px rgba(0,0,0,0.95), 0 0 24px rgba(0,0,0,0.5);
+  --el-map-text-shadow-xs: 0 0 6px rgba(0,0,0,0.9), 0 1px 2px rgba(0,0,0,0.8);
+
+  /* Text hierarchy tokens */
+  --el-text-secondary: rgba(255, 255, 255, 0.55);
+  --el-text-tertiary: rgba(255, 255, 255, 0.38);
+  --el-text-quaternary: rgba(255, 255, 255, 0.20);
+  --divider-line: rgba(255, 255, 255, 0.04);
+
+  /* Radii */
+  --radius: 8px;
+
+  /* Adani brand gradient */
+  --brand-gradient: linear-gradient(135deg, #0B74B0, #75479C, #BD3861);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT MODE — overrides when html.light is active
+   ═══════════════════════════════════════════════════════════════ */
+html.light {
+  --background: #F0F1F5;
+  --foreground: #1A1A1A;
+  --muted: #E5E7EB;
+  --muted-foreground: rgba(0, 0, 0, 0.77); /* WCAG AAA: 7.0:1 contrast for normal text */
+  --border: rgba(0, 0, 0, 0.10);
+  --input: rgba(0, 0, 0, 0.10);
+  --ring: #0B74B0;
+
+  --primary: #0B74B0;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E5E7EB;
+  --secondary-foreground: rgba(0, 0, 0, 0.77); /* WCAG AAA: 7.0:1 contrast */
+  --accent: rgba(0, 0, 0, 0.06);
+  --accent-foreground: #1A1A1A;
+
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+
+  /* Element-level tokens */
+  --el-base: #F5F5F7;
+  --el-chrome: #FAFAFA;
+  --el-inner: rgba(0, 0, 0, 0.03);
+  --el-border: rgba(0, 0, 0, 0.10);
+  --el-deep: #F0F1F5;
+
+  /* Map tokens */
+  --el-map: #ECEDF0;
+  --el-map-grid: rgba(0, 0, 0, 0.05);
+  --el-map-country-fill: rgba(0, 0, 0, 0.08);
+  --el-map-country-stroke: rgba(0, 0, 0, 0.10);
+  --el-map-country-hover: rgba(0, 0, 0, 0.16);
+  --el-map-text-shadow: 0 0 6px rgba(255,255,255,0.8), 0 1px 3px rgba(255,255,255,0.6);
+  --el-map-text-shadow-sm: 0 0 4px rgba(255,255,255,0.7), 0 1px 2px rgba(255,255,255,0.5);
+  --el-map-text-shadow-lg: 0 0 8px rgba(255,255,255,0.9), 0 2px 4px rgba(255,255,255,0.7);
+  --el-map-text-shadow-xs: 0 0 3px rgba(255,255,255,0.6), 0 1px 1px rgba(255,255,255,0.4);
+
+  /* Text hierarchy tokens — AAA compliant */
+  --el-text-secondary: rgba(0, 0, 0, 0.77); /* WCAG AAA: 7.0:1 contrast for normal text */
+  --el-text-tertiary: rgba(0, 0, 0, 0.65); /* WCAG AAA: 4.5:1 contrast for large text (≥14px bold) */
+  --el-text-quaternary: rgba(0, 0, 0, 0.25); /* Decorative only, not for readable text */
+  --divider-line: rgba(0, 0, 0, 0.06);
+
+  --brand-gradient: linear-gradient(135deg, #0B74B0, #75479C, #BD3861);
+
+  /* Light mode surface tokens (used by components) — AAA compliant */
+  --surface-nav: #FFFFFF;
+  --surface-panel: #FFFFFF;
+  --surface-overlay: rgba(255, 255, 255, 0.85);
+  --surface-deep: #F0F1F5;
+  --text-primary: #1A1A1A;
+  --text-secondary: #3A3A3A; /* WCAG AAA: 7.1:1 contrast */
+  --text-tertiary: #5A5A5A; /* WCAG AAA: 4.5:1 contrast for large text */
+  --text-muted: #6A6A6A; /* WCAG AAA: 3.8:1 contrast — for large text only */
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-medium: rgba(0, 0, 0, 0.12);
+
+  /* Card & component tokens — light */
+  --card-bg: #FFFFFF;
+  --card-border: rgba(0, 0, 0, 0.10);
+  --card-bg-deep: #F5F5F7;
+  --card-bg-elevated: #F8F8FA;
+  --card-bg-sunken: #F0F0F2;
+  --grid-line: rgba(0, 0, 0, 0.12);
+  --divider: rgba(0, 0, 0, 0.10);
+  --svg-stroke-dim: rgba(0, 0, 0, 0.12);
+  --svg-fill-node: #F5F5F7;
+  --svg-fill-secondary: #FAFAFA;
+  --toggle-off: rgba(0, 0, 0, 0.20);
+  
+  /* Simulation chatbox placeholder gradient (light mode) */
+  --sim-placeholder-gradient: linear-gradient(90deg, #64748B 0%, #64748B 40%, #0B74B0 46%, #75479C 50%, #BD3861 54%, #64748B 60%, #64748B 100%);
+
+  /* 3D Orthomosaic viewer tokens — light */
+  --ortho-bg: #E8EAF0;
+  --ortho-terrain-1: #6B9B58;
+  --ortho-terrain-2: #7BAA65;
+  --ortho-terrain-3: #8CBB72;
+  --ortho-terrain-4: #6EA050;
+  --ortho-terrain-5: #5A8A42;
+  --ortho-terrain-edge: #5A8040;
+  --ortho-cliff: #8B7B60;
+  --ortho-cliff-stroke: #7A6A50;
+  --ortho-road: #C8BC9E;
+  --ortho-road-center: #DDD2B8;
+  --ortho-shadow: rgba(0,0,0,0.15);
+  --ortho-panel-shadow: rgba(0,0,0,0.10);
+  --ortho-panel-active-1: #2A5080;
+  --ortho-panel-active-2: #3A6A9E;
+  --ortho-panel-active-3: #254870;
+  --ortho-panel-stroke: #5090C0;
+  --ortho-panel-inactive: #9A9A9A;
+  --ortho-panel-inactive-stroke: #AAAAAA;
+  --ortho-panel-grid: rgba(60,120,190,0.35);
+  --ortho-panel-reflection: rgba(120,200,255,0.10);
+  --ortho-post: #888888;
+  --ortho-building-1: #D49570;
+  --ortho-building-2: #A0B5D5;
+  --ortho-building-top-1: #E0A87E;
+  --ortho-building-top-2: #B0C5E2;
+  --ortho-tree-trunk: #7A6040;
+  --ortho-tree-canopy-1: #6AB050;
+  --ortho-tree-canopy-2: #50903A;
+  --ortho-tree-canopy-3: #3A7A28;
+  --ortho-bush: #5A9A45;
+  --ortho-ground-patch-1: rgba(80,120,50,0.15);
+  --ortho-ground-patch-2: rgba(100,90,55,0.10);
+  --ortho-terrain-glow: rgba(0,0,0,0.06);
+  --ortho-meta-text: rgba(0,0,0,0.40);
+  --ortho-meta-text-dim: rgba(0,0,0,0.25);
+}
+
+/* Dark mode surface tokens (defaults) */
+:root {
+  --surface-nav: #1A1A1A;
+  --surface-panel: #1A1A1A;
+  --surface-overlay: rgba(15, 15, 20, 0.75);
+  --surface-deep: #0F0F13;
+  --text-primary: #FAFAFA;
+  --text-secondary: rgba(255, 255, 255, 0.85);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --text-muted: rgba(255, 255, 255, 0.35);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.10);
+  --el-deep: #0A0A0E;
+
+  /* Card & component tokens */
+  --card-bg: #1A1A1A;
+  --card-border: #2A2A2A;
+  --card-bg-deep: #080808;
+  --card-bg-elevated: #1E1E1E;
+  --card-bg-sunken: #222222;
+  --grid-line: #333333;
+  --divider: #333333;
+  --svg-stroke-dim: #2A2A2A;
+  --svg-fill-node: #0D0D0D;
+  --svg-fill-secondary: #1A1A1A;
+  --toggle-off: #333333;
+  
+  /* Simulation chatbox placeholder gradient (dark mode) */
+  --sim-placeholder-gradient: linear-gradient(90deg, #CBD5E1 0%, #CBD5E1 40%, #3B9FD4 46%, #9B6BC4 50%, #D4527A 54%, #CBD5E1 60%, #CBD5E1 100%);
+
+  /* 3D Orthomosaic viewer tokens */
+  --ortho-bg: #1A1A1E;
+  --ortho-terrain-1: #4A6741;
+  --ortho-terrain-2: #5B7A4A;
+  --ortho-terrain-3: #6B8A52;
+  --ortho-terrain-4: #4E6B3D;
+  --ortho-terrain-5: #3D5A35;
+  --ortho-terrain-edge: #3D5630;
+  --ortho-cliff: #3A3528;
+  --ortho-cliff-stroke: #2A2518;
+  --ortho-road: #B5A88A;
+  --ortho-road-center: #C8BC9E;
+  --ortho-shadow: rgba(0,0,0,0.35);
+  --ortho-panel-shadow: rgba(0,0,0,0.25);
+  --ortho-panel-active-1: #1E3A5F;
+  --ortho-panel-active-2: #2A4F7A;
+  --ortho-panel-active-3: #1A3050;
+  --ortho-panel-stroke: #3A6FA0;
+  --ortho-panel-inactive: #4A4A4A;
+  --ortho-panel-inactive-stroke: #666666;
+  --ortho-panel-grid: rgba(80,140,200,0.3);
+  --ortho-panel-reflection: rgba(100,180,255,0.06);
+  --ortho-post: #888888;
+  --ortho-building-1: #C17F59;
+  --ortho-building-2: #8B9DC3;
+  --ortho-building-top-1: #D4956B;
+  --ortho-building-top-2: #9CADD3;
+  --ortho-tree-trunk: #5A4030;
+  --ortho-tree-canopy-1: #5A9A40;
+  --ortho-tree-canopy-2: #3D7A2A;
+  --ortho-tree-canopy-3: #2A5A1A;
+  --ortho-bush: #4A7A35;
+  --ortho-ground-patch-1: rgba(75,100,55,0.2);
+  --ortho-ground-patch-2: rgba(90,78,50,0.15);
+  --ortho-terrain-glow: rgba(255,255,255,0.08);
+  --ortho-meta-text: rgba(255,255,255,0.35);
+  --ortho-meta-text-dim: rgba(255,255,255,0.25);
+}
+
+/* Force dark mode body */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+}
+
+/* Tabular numbers for monospace font usage - Inter's tnum feature provides monospaced numbers */
+[style*="font-family: var(--font-mono)"],
+[style*='font-family: var(--font-mono)'] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Apply tabular numbers to common numeric contexts */
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ── Default typography overrides for headings ── */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--foreground);
+}
+
+/* ── Panel resize — kill CSS transitions instantly during drag ── */
+[data-panel-dragging="true"] [data-panel] {
+  transition: none !important;
+}
+
+/* ── Slider theming for simulation constraints ── */
+.slider-themed {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+.slider-themed::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--thumb-color, #FAFAFA);
+  border: 2px solid #1A1A1A;
+  cursor: pointer;
+}
+.slider-themed::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--thumb-color, #FAFAFA);
+  border: 2px solid #1A1A1A;
+  cursor: pointer;
+}
+
+/* ── Scrollbar styling — overlay, auto-hide, show on hover ── */
+/* Webkit: constant thin width so no layout shift; thumb invisible until hover */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+  background: transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+/* On hover reveal the thumb — no width change, no layout shift */
+*:hover > ::-webkit-scrollbar-thumb,
+*:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.10);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.20);
+}
+/* Firefox scrollbar — thin always, thumb color toggles on hover */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+*:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.10) transparent;
+}
+
+/* Light mode scrollbar overrides */
+html.light ::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+html.light *:hover > ::-webkit-scrollbar-thumb,
+html.light *:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
+html.light * {
+  scrollbar-color: transparent transparent;
+}
+html.light *:hover {
+  scrollbar-color: rgba(0, 0, 0, 0.12) transparent;
+}
+
+/* Light mode slider overrides */
+html.light .slider-themed::-webkit-slider-thumb {
+  border-color: #FFFFFF;
+}
+html.light .slider-themed::-moz-range-thumb {
+  border-color: #FFFFFF;
+}
+
+/* ── Light mode component-level overrides ── */
+
+/* Fix hover states: white-on-white → use dark translucent hovers */
+html.light .hover\:bg-white\/8:hover,
+html.light .hover\:bg-white\/5:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+html.light .bg-white\/8 {
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+html.light .bg-foreground\/10 {
+  background: rgba(0, 0, 0, 0.07) !important;
+}
+
+/* SideNav internal text & icon colors for light mode */
+html.light nav[class*="rounded-xl"] span[style*="rgba(255,255,255"] {
+  color: var(--muted-foreground) !important;
+}
+html.light nav[class*="rounded-xl"] kbd {
+  color: rgba(0, 0, 0, 0.35) !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.10) !important;
+}
+
+/* Light mode PMAG title text */
+html.light nav span[style*="fontWeight: 700"][style*="rgba(255,255,255,0.85)"] {
+  color: var(--foreground) !important;
+}
+
+/* Light mode floating action buttons */
+html.light button[style*="rgba(15,15,20"],
+html.light button[style*="rgba(255,255,255,0.10)"][style*="backdrop"] {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12) !important;
+}
+html.light button[style*="rgba(15,15,20"] span,
+html.light button[style*="rgba(15,15,20"] svg {
+  color: rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Light mode coming-soon overlay */
+html.light div[style*="rgba(17,17,17,0.5)"] {
+  background: rgba(240, 241, 245, 0.6) !important;
+}
+html.light div[style*="rgba(17,17,17,0.5)"] span[style*="rgba(255,255,255,0.85)"] {
+  color: var(--foreground) !important;
+}
+
+/* Light mode search overlay background */
+html.light div[style*="background: \"#2A2A2E\""],
+html.light div[style*='background: "#2A2A2E"'] {
+  background: #FFFFFF !important;
+}
+
+/* Bell popup in light mode */
+html.light div[style*="#2A2A2E"] {
+  background: #FFFFFF !important;
+}
+
+/* Light mode SideNav collapse button and icon colors */
+html.light nav button[style*="rgba(255,255,255,0.08)"] {
+  background: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Search overlay borders in light mode */
+html.light div[style*="rgba(255,255,255,0.08)"] {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* SideNav "Soon" badges in light mode */
+html.light span[style*="rgba(255,255,255,0.08)"][style*="rgba(255,255,255,0.4)"] {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: rgba(0, 0, 0, 0.40) !important;
+}
+
+/* MUI icon color overrides for light mode SideNav */
+html.light nav svg[style*="rgba(255,255,255"] {
+  color: var(--muted-foreground) !important;
+}
+
+/* Alerts bell badge border */
+html.light span[style*="border: \"1.5px solid #1A1A1A\""],
+html.light span[style*="1.5px solid #1A1A1A"] {
+  border-color: #FFFFFF !important;
+}
+
+/* ── Broad inline-style overrides for AI Lab + Simulation components ── */
+
+/* #1E1E1E backgrounds → light elevated surface */
+html.light [style*="#1E1E1E"],
+html.light [style*="#1e1e1e"] {
+  background: var(--card-bg-elevated) !important;
+}
+
+/* #222 / #222222 backgrounds → light sunken surface */
+html.light [style*="background: #222"] {
+  background: var(--card-bg-sunken) !important;
+}
+
+/* #333 solid backgrounds (dividers, progress tracks) */
+html.light [style*="background: #333"] {
+  background: var(--divider) !important;
+}
+
+/* #333 borders — covers 1px, 1.5px, 2px patterns */
+html.light [style*="solid #333"],
+html.light [style*="solid #2E2E2E"],
+html.light [style*="solid #3A3A3A"],
+html.light [style*="solid #444"] {
+  border-color: var(--card-border) !important;
+}
+
+/* Button inactive backgrounds */
+html.light button[style*="#1E1E1E"] {
+  background: var(--card-bg-elevated) !important;
+}
+
+/* #080808 deep black backgrounds */
+html.light [style*="#080808"] {
+  background: var(--card-bg-deep) !important;
+}
+
+/* #0D0D0D SVG fills */
+html.light rect[fill="#0D0D0D"] {
+  fill: var(--card-bg-deep) !important;
+}
+
+/* SVG strokes */
+html.light line[stroke="#2A2A2A"] {
+  stroke: var(--svg-stroke-dim) !important;
+}
+html.light circle[stroke="#2A2A2A"] {
+  stroke: var(--svg-stroke-dim) !important;
+}
+
+/* #FAFAFA text → dark in light mode */
+html.light [style*="color: #FAFAFA"] {
+  color: var(--foreground) !important;
+}
+
+/* #D4D4D4 text → medium dark */
+html.light [style*="color: #D4D4D4"] {
+  color: #444444 !important;
+}
+
+/* #B3B3B3 text */
+html.light [style*="color: #B3B3B3"] {
+  color: #666666 !important;
+}
+
+/* Radio/stepper border override */
+html.light [style*="solid #333"] {
+  border-color: var(--card-border) !important;
+}
+
+/* TopBar popover borders */
+html.light [style*="solid rgba(255, 255, 255, 0.08)"] {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* rgba(255,255,255,0.08) backgrounds in light mode */
+html.light [style*="background: rgba(255, 255, 255, 0.08)"] {
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* rgba(255,255,255,0.04) backgrounds */
+html.light [style*="background: rgba(255, 255, 255, 0.04)"] {
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+
+/* rgba(255,255,255,0.02) backgrounds */
+html.light [style*="background: rgba(255, 255, 255, 0.02)"] {
+  background: rgba(0, 0, 0, 0.02) !important;
+}
+
+/* White alpha text colors in light mode */
+html.light [style*="color: rgba(255, 255, 255, 0.8"] {
+  color: var(--foreground) !important;
+}
+html.light [style*="color: rgba(255, 255, 255, 0.5"] {
+  color: var(--muted-foreground) !important;
+}
+html.light [style*="color: rgba(255, 255, 255, 0.35"] {
+  color: var(--el-text-tertiary) !important;
+}
+
+/* White alpha borders */
+html.light [style*="solid rgba(255, 255, 255, 0.25)"],
+html.light [style*="solid rgba(255, 255, 255, 0.15)"],
+html.light [style*="solid rgba(255, 255, 255, 0.1)"] {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+html.light [style*="solid rgba(255, 255, 255, 0.35)"] {
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* #141418 icon backgrounds → light */
+html.light [style*="#141418"] {
+  background: var(--card-bg-deep) !important;
+}
+
+/* SVG fill overrides for LangGraph tree */
+html.light rect[fill="#1A1A1A"],
+html.light rect[fill="#1a1a1a"] {
+  fill: var(--card-bg) !important;
+}
+html.light rect[fill="#0D0D0D"],
+html.light rect[fill="#0d0d0d"] {
+  fill: var(--card-bg-deep) !important;
+}
+html.light line[stroke="#2A2A2A"] {
+  stroke: var(--svg-stroke-dim) !important;
+}
+
+/* SVG text fill overrides for light mode */
+html.light text[style*="fill: rgba(255, 255, 255"] {
+  fill: var(--foreground) !important;
+}
+
+/* SVG PolarGrid stroke */
+html.light .recharts-polar-grid line,
+html.light .recharts-cartesian-grid line {
+  stroke: var(--grid-line) !important;
+}
+
+/* ── Homescreen white-alpha → black-alpha comprehensive overrides ── */
+
+/* White-alpha backgrounds (all opacity tiers) */
+html.light [style*="background: rgba(255, 255, 255, 0.1)"] {
+  background: rgba(0, 0, 0, 0.07) !important;
+}
+html.light [style*="background: rgba(255, 255, 255, 0.06)"] {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+html.light [style*="background: rgba(255, 255, 255, 0.03)"] {
+  background: rgba(0, 0, 0, 0.02) !important;
+}
+html.light [style*="background: rgba(255, 255, 255, 0.015)"] {
+  background: rgba(0, 0, 0, 0.015) !important;
+}
+
+/* White-alpha text colors — full spectrum for light mode */
+html.light [style*="color: rgba(255, 255, 255, 0.9"] {
+  color: var(--foreground) !important;
+}
+html.light [style*="color: rgba(255, 255, 255, 0.7"] {
+  color: rgba(0, 0, 0, 0.65) !important;
+}
+html.light [style*="color: rgba(255, 255, 255, 0.6"] {
+  color: rgba(0, 0, 0, 0.55) !important;
+}
+html.light [style*="color: rgba(255, 255, 255, 0.45"] {
+  color: rgba(0, 0, 0, 0.45) !important;
+}
+html.light [style*="color: rgba(255, 255, 255, 0.4"] {
+  color: rgba(0, 0, 0, 0.38) !important;
+}
+html.light [style*="color: rgba(255, 255, 255, 0.3"] {
+  color: rgba(0, 0, 0, 0.28) !important;
+}
+html.light [style*="color: rgba(255, 255, 255, 0.2"] {
+  color: rgba(0, 0, 0, 0.20) !important;
+}
+
+/* SVG fill alpha overrides */
+html.light [style*="fill: rgba(255, 255, 255"] {
+  fill: var(--foreground) !important;
+}
+
+/* SVG stroke alpha overrides */
+html.light [style*="stroke: rgba(255, 255, 255, 0.08)"],
+html.light path[stroke*="rgba(255, 255, 255"] {
+  stroke: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* White-alpha borders — complete set */
+html.light [style*="solid rgba(255, 255, 255, 0.22)"] {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+html.light [style*="solid rgba(255, 255, 255, 0.12)"] {
+  border-color: rgba(0, 0, 0, 0.10) !important;
+}
+html.light [style*="solid rgba(255, 255, 255, 0.06)"] {
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+html.light [style*="solid rgba(255, 255, 255, 0.04)"] {
+  border-color: rgba(0, 0, 0, 0.04) !important;
+}
+html.light [style*="solid rgba(255, 255, 255, 0.3)"] {
+  border-color: rgba(0, 0, 0, 0.22) !important;
+}
+
+/* White-alpha divider/separator lines */
+html.light [style*="background: rgba(255, 255, 255, 0.06)"][style*="height: 1px"],
+html.light [style*="background: rgba(255, 255, 255, 0.04)"][style*="height: 1px"],
+html.light [style*="background: rgba(255, 255, 255, 0.08)"][style*="height: 1px"] {
+  background: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Dark translucent panel backgrounds (map layers popup) */
+html.light [style*="background: rgba(15, 15, 20"] {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* Dark translucent overlay backgrounds (coming soon, modals) */
+html.light [style*="background: rgba(17, 17, 17"] {
+  background: rgba(240, 241, 245, 0.85) !important;
+}
+
+/* Dark translucent gradient overlays (bottom fades) */
+html.light [style*="linear-gradient(to top, rgba(17, 17, 17"] {
+  background: linear-gradient(to top, rgba(240, 241, 245, 0.97) 0%, rgba(240, 241, 245, 0.85) 40%, rgba(240, 241, 245, 0.5) 75%, transparent 100%) !important;
+}
+
+/* White-alpha gradient backgrounds */
+html.light [style*="linear-gradient(to bottom, rgba(255, 255, 255, 0.18"], 
+html.light [style*="linear-gradient(to bottom, rgba(255, 255, 255"] {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.02)) !important;
+}
+
+/* White-alpha hover fill in map country SVG */
+html.light [fill*="rgba(255, 255, 255, 0.18)"] {
+  fill: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* borderColor with white-alpha */
+html.light [style*="border-color: rgba(255, 255, 255, 0.15)"],
+html.light [style*="border-color: rgba(255, 255, 255, 0.12)"],
+html.light [style*="border-color: rgba(255, 255, 255, 0.1)"] {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* #999 / #777 / #555 text colors */
+html.light [style*="color: #999"] {
+  color: #777777 !important;
+}
+html.light [style*="color: #777"] {
+  color: #888888 !important;
+}
+html.light [style*="color: #555"] {
+  color: #999999 !important;
+}
+html.light [style*="color: #525252"] {
+  color: #999999 !important;
+}
+html.light [style*="color: #A3A3A3"] {
+  color: #777777 !important;
+}
+
+/* #3a3a3f borders */
+html.light [style*="solid #3a3a3f"],
+html.light [style*="solid #3A3A3F"] {
+  border-color: var(--card-border) !important;
+}
+
+/* #666 borders/strokes in light mode */
+html.light [style*="solid #666"],
+html.light rect[stroke="#666"] {
+  border-color: var(--card-border) !important;
+  stroke: var(--card-border) !important;
+}
+
+/* #FFFFFF text/icon → dark in light mode */
+html.light [style*="color: #FFFFFF"] {
+  color: var(--foreground) !important;
+}
+html.light [style*="color: #FFF\""] {
+  color: var(--foreground) !important;
+}
+html.light svg[style*="color: #FFFFFF"],
+html.light [style*="color: #FFFFFF"] svg {
+  color: var(--foreground) !important;
+}
+
+/* #CCCCCC text → medium dark in light mode */
+html.light [style*="color: #CCCCCC"] {
+  color: #555555 !important;
+}
+
+/* #E0E0E0 text → dark in light mode */
+html.light [style*="color: #E0E0E0"] {
+  color: #444444 !important;
+}
+
+/* #F0F0F0 text → dark in light mode */
+html.light [style*="color: #F0F0F0"] {
+  color: var(--foreground) !important;
+}
+
+/* #BFBFBF text → mid-dark in light mode */
+html.light [style*="color: #BFBFBF"] {
+  color: #555555 !important;
+}
+
+/* #C4C4C4 text */
+html.light [style*="color: #C4C4C4"] {
+  color: #555555 !important;
+}
+
+/* #E5E5E5 text */
+html.light [style*="color: #E5E5E5"] {
+  color: #444444 !important;
+}
+
+/* #FFFFFF backgrounds (dots, indicators) → dark in light mode */
+html.light div[style*="background: #FFFFFF"],
+html.light div[style*="background: \"#FFFFFF\""] {
+  background: var(--foreground) !important;
+}
+html.light [style*="background: #FFF\""] {
+  background: var(--foreground) !important;
+}
+
+/* #FAFAFA40 borders */
+html.light [style*="solid #FAFAFA40"] {
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* #FAFAFA backgrounds (buttons, toggles) → dark in light mode */
+html.light [style*="background: #FAFAFA"] {
+  background: var(--foreground) !important;
+}
+html.light [style*="border: 2px solid #FAFAFA"],
+html.light [style*="solid #FAFAFA"] {
+  border-color: var(--foreground) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   WCAG CONTRAST MODE OVERRIDES
+   Applied via html[data-contrast="aa"] or html[data-contrast="aaa"].
+   Also supports legacy .contrast-aa / .contrast-aaa classes.
+   These boost all low-contrast text tokens to meet the spec.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── WCAG AA — 4.5:1 normal text, 3:1 large text ── */
+/* Dark mode AA */
+html.dark.contrast-aa,
+:root.contrast-aa,
+html[data-contrast="aa"] {
+  --muted-foreground: rgba(255, 255, 255, 0.58);
+  --secondary-foreground: rgba(255, 255, 255, 0.68);
+  --el-text-secondary: rgba(255, 255, 255, 0.58);
+  --el-text-tertiary: rgba(255, 255, 255, 0.50);
+  --el-text-quaternary: rgba(255, 255, 255, 0.45);
+  --text-tertiary: rgba(255, 255, 255, 0.58);
+  --text-muted: rgba(255, 255, 255, 0.50);
+}
+/* Light mode AA */
+html.light.contrast-aa,
+html.light[data-contrast="aa"] {
+  --muted-foreground: rgba(0, 0, 0, 0.70);
+  --secondary-foreground: rgba(0, 0, 0, 0.70);
+  --el-text-secondary: rgba(0, 0, 0, 0.65);
+  --el-text-tertiary: rgba(0, 0, 0, 0.55);
+  --el-text-quaternary: rgba(0, 0, 0, 0.50);
+  --border: rgba(0, 0, 0, 0.12);
+  --el-border: rgba(0, 0, 0, 0.12);
+  --border-medium: rgba(0, 0, 0, 0.14);
+}
+
+/* Dark mode AA — hardcoded gray text boosts */
+html.dark.contrast-aa [style*="color: #999"],
+[data-contrast="aa"] [style*="color: #999"],
+.contrast-aa [style*="color: #999"] {
+  color: #ABABAB !important;
+}
+html.dark.contrast-aa [style*="color: #777"],
+[data-contrast="aa"] [style*="color: #777"],
+.contrast-aa [style*="color: #777"] {
+  color: #999999 !important;
+}
+html.dark.contrast-aa [style*="color: #666"],
+[data-contrast="aa"] [style*="color: #666"],
+.contrast-aa [style*="color: #666"] {
+  color: #999999 !important;
+}
+html.dark.contrast-aa [style*="color: #555"],
+[data-contrast="aa"] [style*="color: #555"],
+.contrast-aa [style*="color: #555"] {
+  color: #999999 !important;
+}
+html.dark.contrast-aa [style*="color: #525252"],
+[data-contrast="aa"] [style*="color: #525252"],
+.contrast-aa [style*="color: #525252"] {
+  color: #999999 !important;
+}
+
+/* ── WCAG AAA — 7:1 normal text, 4.5:1 large text ── */
+/* Dark mode AAA */
+html.dark.contrast-aaa,
+:root.contrast-aaa,
+html[data-contrast="aaa"] {
+  --muted-foreground: rgba(255, 255, 255, 0.68);
+  --secondary-foreground: rgba(255, 255, 255, 0.75);
+  --el-text-secondary: rgba(255, 255, 255, 0.68);
+  --el-text-tertiary: rgba(255, 255, 255, 0.62);
+  --el-text-quaternary: rgba(255, 255, 255, 0.62);
+  --text-tertiary: rgba(255, 255, 255, 0.68);
+  --text-muted: rgba(255, 255, 255, 0.62);
+}
+/* Light mode AAA */
+html.light.contrast-aaa,
+html.light[data-contrast="aaa"] {
+  --muted-foreground: rgba(0, 0, 0, 0.80);
+  --secondary-foreground: rgba(0, 0, 0, 0.80);
+  --el-text-secondary: rgba(0, 0, 0, 0.80);
+  --el-text-tertiary: rgba(0, 0, 0, 0.72);
+  --el-text-quaternary: rgba(0, 0, 0, 0.65);
+  --text-secondary: #2A2A2A;
+  --text-tertiary: #444444;
+  --text-muted: #555555;
+}
+
+/* Dark mode AAA — hardcoded gray text boosts */
+html.dark.contrast-aaa [style*="color: #999"],
+[data-contrast="aaa"] [style*="color: #999"],
+.contrast-aaa [style*="color: #999"] {
+  color: #C0C0C0 !important;
+}
+html.dark.contrast-aaa [style*="color: #777"],
+[data-contrast="aaa"] [style*="color: #777"],
+.contrast-aaa [style*="color: #777"] {
+  color: #B0B0B0 !important;
+}
+html.dark.contrast-aaa [style*="color: #666"],
+[data-contrast="aaa"] [style*="color: #666"],
+.contrast-aaa [style*="color: #666"] {
+  color: #B0B0B0 !important;
+}
+html.dark.contrast-aaa [style*="color: #555"],
+[data-contrast="aaa"] [style*="color: #555"],
+.contrast-aaa [style*="color: #555"] {
+  color: #B0B0B0 !important;
+}
+html.dark.contrast-aaa [style*="color: #525252"],
+[data-contrast="aaa"] [style*="color: #525252"],
+.contrast-aaa [style*="color: #525252"] {
+  color: #B0B0B0 !important;
+}
+html.dark.contrast-aaa [style*="color: #A3A3A3"],
+[data-contrast="aaa"] [style*="color: #A3A3A3"],
+.contrast-aaa [style*="color: #A3A3A3"] {
+  color: #C0C0C0 !important;
+}
+
+/* Light mode AAA — hardcoded gray text boosts */
+html.light.contrast-aaa [style*="color: #999"],
+html.light[data-contrast="aaa"] [style*="color: #999"] {
+  color: #555555 !important;
+}
+html.light.contrast-aaa [style*="color: #777"],
+html.light[data-contrast="aaa"] [style*="color: #777"] {
+  color: #555555 !important;
+}
+html.light.contrast-aaa [style*="color: #666"],
+html.light[data-contrast="aaa"] [style*="color: #666"] {
+  color: #444444 !important;
+}
+
+/* AAA — border contrast boosts for both modes */
+.contrast-aaa,
+[data-contrast="aaa"] {
+  --border: rgba(255, 255, 255, 0.15);
+  --el-border: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-medium: rgba(255, 255, 255, 0.15);
+}
+html.light.contrast-aaa,
+html.light[data-contrast="aaa"] {
+  --border: rgba(0, 0, 0, 0.15);
+  --el-border: rgba(0, 0, 0, 0.14);
+  --border-subtle: rgba(0, 0, 0, 0.12);
+  --border-medium: rgba(0, 0, 0, 0.16);
+}
+
+/* AA — border contrast boosts */
+.contrast-aa,
+[data-contrast="aa"] {
+  --border: rgba(255, 255, 255, 0.12);
+  --el-border: rgba(255, 255, 255, 0.10);
+  --border-medium: rgba(255, 255, 255, 0.12);
+}
+html.light.contrast-aa,
+html.light[data-contrast="aa"] {
+  --border: rgba(0, 0, 0, 0.12);
+  --el-border: rgba(0, 0, 0, 0.12);
+  --border-medium: rgba(0, 0, 0, 0.14);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MINIMUM FONT SIZE ENFORCEMENT (10px)
+   React inline fontSize:"9px" renders as style="font-size: 9px"
+   in the DOM. These !important overrides guarantee compliance.
+   ═══════════════════════════════════════════════════════════════ */
+[style*="font-size: 9px"]  { font-size: 10px !important; }
+[style*="font-size: 8px"]  { font-size: 10px !important; }
+[style*="font-size: 7px"]  { font-size: 10px !important; }
+[style*="font-size:9px"]   { font-size: 10px !important; }
+[style*="font-size:8px"]   { font-size: 10px !important; }
+[style*="font-size:7px"]   { font-size: 10px !important; }
+
+/* SVG text elements also need enforcement */
+text[style*="font-size: 9px"]  { font-size: 10px !important; }
+text[style*="font-size: 8px"]  { font-size: 10px !important; }
+text[style*="font-size: 7px"]  { font-size: 10px !important; }
+text[style*="font-size:9px"]   { font-size: 10px !important; }
+text[style*="font-size:8px"]   { font-size: 10px !important; }
+text[style*="font-size:7px"]   { font-size: 10px !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   PROPORTIONAL SPACING — always-on padding/margin boost
+   Since 10px is the enforced minimum (vs original 9px designs),
+   spacing is proportionally increased (~12-15%) to prevent cramping.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Base spacing tokens */
+  --sp-unit: 1px;
+  --sp-half: 1px;
+}
+
+/* Proportional spacing: increase padding on small chips/badges/pills */
+[style*="padding: 2px 8px"] { padding: 3px 9px !important; }
+[style*="padding: 1px 6px"] { padding: 2px 7px !important; }
+[style*="padding: 2px 6px"] { padding: 3px 7px !important; }
+[style*="padding: 1px 4px"] { padding: 2px 5px !important; }
+[style*="padding: 1px 5px"] { padding: 2px 6px !important; }
+[style*="padding: 5px 8px"] { padding: 6px 10px !important; }
+[style*="padding: 2px 7px"] { padding: 3px 8px !important; }
+
+/* Proportional spacing: increase inner card/section padding */
+[style*="padding: 8px 12px"] { padding: 10px 14px !important; }
+[style*="padding: 10px 16px"] { padding: 12px 18px !important; }
+[style*="padding: 12px 16px"] { padding: 14px 18px !important; }
+[style*="padding: 14px 16px"] { padding: 16px 18px !important; }
+[style*="padding: 6px 10px"] { padding: 8px 12px !important; }
+
+/* Proportional spacing: increase gap values */
+[style*="gap: 3px"] { gap: 4px !important; }
+[style*="gap: 4px"] { gap: 5px !important; }
+[style*="gap: 6px"] { gap: 7px !important; }
+[style*="gap: 8px"] { gap: 10px !important; }
+[style*="gap: 10px"] { gap: 12px !important; }
+
+/* Proportional spacing: increase margins on section dividers */
+[style*="margin-bottom: 6px"] { margin-bottom: 8px !important; }
+[style*="margin-bottom: 8px"] { margin-bottom: 10px !important; }
+[style*="margin-bottom: 4px"] { margin-bottom: 6px !important; }
+[style*="margin-top: 2px"]   { margin-top: 3px !important; }
+[style*="margin-top: 4px"]   { margin-top: 6px !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM NAVIGATION CURSOR
+   Arrow cursor with inverted fill/stroke per theme:
+     Dark mode → black fill, white border
+     Light mode → white fill, black border
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19.8' height='19.8' viewBox='0 0 24 24' fill='%23000000' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 2l18 6-9 3.5L7 20L2 2z'/%3E%3C/svg%3E") 1.65 1.65, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13.5' height='18' viewBox='0 0 18 24' fill='none'%3E%3Cpath d='M6 8.5V3a1.5 1.5 0 013 0v5.5m0-.5V3a1.5 1.5 0 013 0v5m0-.5V4a1.5 1.5 0 013 0v8.5c0 4-2.5 8.5-7.5 8.5S1 17 1 13V8a1.5 1.5 0 013 0v1' fill='%23000000' stroke='%23FFFFFF' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 5.25 0.75, pointer;
+  --cursor-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='15' viewBox='0 0 12 20' fill='none'%3E%3Cpath d='M4 1h4M4 19h4M6 1v18' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M4 1h4M4 19h4M6 1v18' stroke='%23000000' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 4.5 7.5, text;
+}
+
+html.light {
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19.8' height='19.8' viewBox='0 0 24 24' fill='%23FFFFFF' stroke='%23000000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M2 2l18 6-9 3.5L7 20L2 2z'/%3E%3C/svg%3E") 1.65 1.65, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13.5' height='18' viewBox='0 0 18 24' fill='none'%3E%3Cpath d='M6 8.5V3a1.5 1.5 0 013 0v5.5m0-.5V3a1.5 1.5 0 013 0v5m0-.5V4a1.5 1.5 0 013 0v8.5c0 4-2.5 8.5-7.5 8.5S1 17 1 13V8a1.5 1.5 0 013 0v1' fill='%23FFFFFF' stroke='%23000000' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 5.25 0.75, pointer;
+  --cursor-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='15' viewBox='0 0 12 20' fill='none'%3E%3Cpath d='M4 1h4M4 19h4M6 1v18' stroke='%23000000' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M4 1h4M4 19h4M6 1v18' stroke='%23FFFFFF' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 4.5 7.5, text;
+}
+
+/* Apply custom cursors globally */
+*, *::before, *::after {
+  cursor: var(--cursor-default);
+}
+
+/* Pointer cursor for interactive elements */
+a, button, [role="button"], select, summary,
+label[for], input[type="checkbox"], input[type="radio"],
+input[type="submit"], input[type="reset"], input[type="button"],
+input[type="range"], [tabindex]:not([tabindex="-1"]),
+[onclick], [style*="cursor: pointer"] {
+  cursor: var(--cursor-pointer) !important;
+}
+
+/* Text cursor for text inputs */
+input[type="text"], input[type="email"], input[type="password"],
+input[type="search"], input[type="url"], input[type="tel"],
+input[type="number"], textarea, [contenteditable="true"],
+[role="textbox"] {
+  cursor: var(--cursor-text) !important;
+}
+
+/* Preserve special system cursors that have functional meaning */
+[style*="cursor: col-resize"] { cursor: col-resize !important; }
+[style*="cursor: row-resize"] { cursor: row-resize !important; }
+[style*="cursor: grab"] { cursor: grab !important; }
+[style*="cursor: grabbing"] { cursor: grabbing !important; }
+[style*="cursor: not-allowed"] { cursor: not-allowed !important; }
+[style*="cursor: wait"] { cursor: wait !important; }
+[style*="cursor: move"] { cursor: move !important; }
+[style*="cursor: zoom-in"] { cursor: zoom-in !important; }
+[style*="cursor: zoom-out"] { cursor: zoom-out !important; }
+[style*="cursor: crosshair"] { cursor: crosshair !important; }
+.group[style*="cursor: col-resize"],
+.group[style*="cursor: col-resize"] * { cursor: col-resize !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   TABLET RESPONSIVE — 768px–1024px
+   Following NN/g guidelines:
+   - Adequate touch targets (min 44px)
+   - Progressive disclosure
+   - Reduced visual density for smaller viewports
+   - Prevent information overload
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  /* ══════════════════════════════════════════════════════════════
+     M3 TOUCH TARGETS — 48dp minimum for ALL interactive elements
+     M3 spec: "All interactive elements should have a minimum
+     touch target of 48 × 48 dp, with ≥ 8dp between adjacent"
+     NN/g: Adequate touch targets prevent frustration on tablets
+     ════════════════════════════════���═════════════════════════════ */
+  nav button,
+  nav a {
+    min-height: 48px !important;
+    min-width: 48px !important;
+  }
+
+  /* All standard form elements: M3 48dp minimum */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  select,
+  textarea {
+    min-height: 44px !important;
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+    padding: 10px 14px !important;
+  }
+
+  /* General interactive elements: ensure adequate height */
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"] {
+    min-height: 44px;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     M3 TYPOGRAPHY SCALE — tablet-optimized readability
+     M3: Body Large 16sp, Body Medium 14sp, Label Medium 12sp
+     NN/g: Ensure readable text at arm's length on tablets
+     Boost sub-11px text to 11px minimum on tablet
+     ══════════════════════════════════════════════════════════════ */
+
+  /* Boost 9px → 11px on tablet (M3 Label Small) */
+  [style*="font-size: 9px"]  { font-size: 11px !important; }
+  [style*="font-size:9px"]   { font-size: 11px !important; }
+
+  /* Boost 10px → 11px on tablet (M3 Label Small minimum) */
+  [style*="font-size: 10px"] { font-size: 11px !important; }
+  [style*="font-size:10px"]  { font-size: 11px !important; }
+
+  /* Keep 11px as-is (M3 Label Small) */
+  /* Keep 12px as-is (M3 Label Medium / Body Small) */
+
+  /* ══════════════════════════════════════════════════════════════
+     M3 SPACING — proportional boost for tablet density
+     NN/g: Reduce visual density for smaller viewports
+     NN/g: Adequate spacing between targets to prevent misclicks
+     ══════════════════════════════════════════════════════════════ */
+
+  /* Small gaps: ensure 6dp minimum */
+  [style*="gap: 3px"] { gap: 6px !important; }
+  [style*="gap: 4px"] { gap: 6px !important; }
+  [style*="gap:3px"]  { gap: 6px !important; }
+  [style*="gap:4px"]  { gap: 6px !important; }
+
+  /* Medium gaps: boost slightly */
+  [style*="gap: 6px"] { gap: 8px !important; }
+  [style*="gap:6px"]  { gap: 8px !important; }
+
+  /* Padding: proportional boost for tablet */
+  [style*="padding: 6px 10px"] { padding: 8px 12px !important; }
+  [style*="padding: 8px 12px"] { padding: 10px 14px !important; }
+
+  /* Margin-bottom boost for section separation */
+  [style*="margin-bottom: 4px"] { margin-bottom: 6px !important; }
+  [style*="margin-bottom: 6px"] { margin-bottom: 8px !important; }
+
+  /* ══════════════════════════════════════════════════════════════
+     SCROLLBAR — wider for touch (no hover-only scrollbar)
+     NN/g: Always show scrollbar on touch devices
+     ══════════════════════════════════════════════════════════════ */
+  ::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12) !important;
+  }
+  html.light ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12) !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     LAYOUT — hide desktop-only UI elements
+     NN/g: Content-first, minimize chrome on smaller viewports
+     ══════════════════════════════════════════════════════════════ */
+
+  /* Resize handles: hidden on tablet (drag-to-resize is desktop-only) */
+  [style*="cursor: col-resize"],
+  [data-panel-resize-handle-id] {
+    display: none !important;
+  }
+
+  /* Panel group resize handles hidden */
+  [data-panel-group-direction] > [data-panel-resize-handle-id] {
+    display: none !important;
+    width: 0 !important;
+  }
+
+  /* SideNav expand FAB: hidden on tablet (always collapsed, no expansion) */
+  .pmag-sidenav-expand-fab {
+    display: none !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     GRID LAYOUTS — optimized column counts for tablet width
+     NN/g: Progressive disclosure, avoid information overload
+     ══════════════════════════════════════════════════════════════ */
+
+  /* ProjectsPage summary cards: 2-col on tablet */
+  .pmag-summary-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  /* ProjectsPage table view: horizontal scroll on tablet */
+  .pmag-table-scroll {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pmag-table-scroll > div {
+    min-width: 700px;
+  }
+
+  /* SimulationWorkflow KPI grid: 2-col on tablet */
+  .pmag-sim-kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* SimulationWorkflow lanes grid: 2-col on tablet */
+  .pmag-sim-lanes-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Bento grid: max 2 columns on tablet */
+  .pmag-bento-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  }
+
+  /* PROJECT CARDS: larger touch targets on tablet */
+  .project-cards-scroll {
+    gap: 10px !important;
+  }
+  .project-cards-scroll > button {
+    min-height: 64px !important;
+    padding: 12px 14px !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     NN/g: HOVER-DEPENDENT UI — always visible on touch devices
+     NN/g: No hover-dependent interactions on touch devices
+     ══════════════════════════════════════════════════════════════ */
+
+  /* Alert action buttons — always visible on tablet */
+  .pmag-alert-actions-hover {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     SBS VIEW — tablet-optimized split ratios
+     NN/g: Ensure both panels are usable at tablet width
+     ══════════════════════════════════════════════════════════════ */
+
+  /* SBS Exit FAB: larger touch target on tablet */
+  button[style*="EXIT SBS"],
+  button:has(span[style*="EXIT SBS"]) {
+    min-height: 44px !important;
+    padding: 0 18px 0 14px !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     DIALOGS/MODALS — wider on tablet for readability
+     M3: Dialog max-width should account for tablet viewport
+     ══════════════════════════════════════════════════════════════ */
+  [data-slot="dialog-content"] {
+    max-width: calc(100% - 2rem) !important;
+    border-radius: 16px !important; /* M3 Large shape */
+  }
+
+  [role="dialog"] > div {
+    max-width: calc(100vw - 2rem) !important;
+  }
+
+  /* Map state tooltips — ensure touch-friendly size */
+  [data-radix-popper-content-wrapper] {
+    transform-origin: center center !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     M3 BUTTON SPEC — minimum 40dp for filled/outlined buttons
+     ══════════════════════════════════════════════════════════════ */
+  button.pmag-btn-primary,
+  button.pmag-btn-secondary {
+    min-height: 40px !important;
+    padding: 10px 20px !important;
+    border-radius: 20px !important; /* M3 full shape */
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     COPILOT/CHAT — tablet-optimized input area
+     M3: Text Field 56dp height for filled/outlined
+     ══════════════════════════════════════════════════════════════ */
+  .pmag-copilot-input textarea {
+    min-height: 48px !important;
+    font-size: 14px !important; /* M3 Body Medium */
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     M3 CARD SPEC — tablet-optimized card padding and spacing
+     M3: Card padding 16dp, gap between cards ≥ 8dp
+     NN/g: Adequate whitespace for scanning on tablet
+     ══════════════════════════════════════════════════════════════ */
+
+  /* Alert row items — larger touch areas */
+  .pmag-alert-row {
+    min-height: 56px !important;
+    padding: 12px 14px !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     NN/g: SEARCH INPUTS — tablet-optimized sizing
+     M3: Text field height minimum 48dp on touch devices
+     ══════════════════════════════════════════════════════════════ */
+  input[type="text"][placeholder*="Search"],
+  input[type="search"] {
+    min-height: 40px !important;
+    font-size: 14px !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     M3 CHIP SPEC — tablet-optimized chips and tags
+     M3: Chip height 32dp, minimum touch 48dp including spacing
+     ══════════════════════════════════════════════════════════════ */
+  .pmag-chip,
+  .pmag-filter-chip {
+    min-height: 36px !important;
+    padding: 6px 14px !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     NN/g: METRICS STRIP — touch-friendly card sizes
+     Ensure metric cards are large enough for accurate taps
+     ══════════════════════════════════════════════════════════════ */
+  .metrics-scroll > div {
+    min-width: 140px !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     M3 FAB SPEC — tablet-optimized floating action buttons
+     M3: FAB 56dp default, Mini FAB 40dp
+     ══════════════════════════════════════════════════════════════ */
+  .pmag-fab {
+    min-width: 48px !important;
+    min-height: 48px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE — < 768px
+   Following NN/g mobile UX guidelines + Material 3 component specs:
+   - M3 touch targets ≥ 48dp for all interactive elements
+   - M3 typography scale: Body Large 16sp, Body Medium 14sp,
+     Label Medium 12sp, Label Small 11sp
+   - M3 spacing: 8dp grid, 16dp horizontal margins
+   - NN/g: Single-column layouts for scanability
+   - NN/g: Content-first, minimize chrome
+   - NN/g: Bottom navigation for thumb-zone reachability
+   - NN/g: Progressive disclosure to reduce cognitive load
+   - NN/g: Clear visual hierarchy with adequate whitespace
+   - NN/g: No hover-dependent interactions on touch devices
+   - NN/g: Adequate spacing between targets to prevent misclicks
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 767px) {
+
+  /* ══ M3 TOUCH TARGETS: 48dp minimum for all interactive elements ══ */
+  /* M3 spec: "All interactive elements should have a minimum touch target
+     of 48 × 48 dp, with at least 8dp between adjacent targets" */
+  .pmag-mobile-bottom-nav button,
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  select,
+  textarea {
+    min-height: 48px;
+  }
+
+  /* M3 Text Field spec: 56dp height for filled/outlined text fields */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  textarea {
+    min-height: 48px;
+    font-size: 16px !important; /* Prevents iOS zoom on focus — M3 Body Large */
+    padding: 12px 16px !important;
+    border-radius: 12px !important;
+  }
+
+  /* ══ M3 TYPOGRAPHY SCALE — mobile-optimized readability ══ */
+  /* M3 Body Medium (14sp) as minimum for readable content text */
+  /* NN/g: 16px+ recommended for body text on mobile for comfortable reading */
+
+  /* Boost sub-10px text to M3 Label Medium (12sp) on mobile too */
+  [style*="font-size: 9px"]  { font-size: 12px !important; }
+  [style*="font-size:9px"]   { font-size: 12px !important; }
+  [style*="font-size: 8px"]  { font-size: 12px !important; }
+  [style*="font-size:8px"]   { font-size: 12px !important; }
+
+  /* Boost 10px body text to M3 Label Medium (12sp) minimum on mobile */
+  [style*="font-size: 10px"] { font-size: 12px !important; }
+  [style*="font-size:10px"]  { font-size: 12px !important; }
+
+  /* Boost 11px text to M3 Label Medium (12sp) */
+  [style*="font-size: 11px"] { font-size: 12px !important; }
+  [style*="font-size:11px"]  { font-size: 12px !important; }
+
+  /* Keep 12px as-is (M3 Label Medium / Body Small) */
+
+  /* ══ M3 SPACING — 16dp horizontal margins, 8dp grid ══ */
+
+  /* Proportional spacing boost for mobile — adequate whitespace per NN/g */
+  [style*="padding: 8px 12px"] { padding: 12px 16px !important; }
+  [style*="padding: 10px 16px"] { padding: 14px 16px !important; }
+  [style*="padding: 12px 14px"] { padding: 14px 16px !important; }
+  [style*="padding: 6px 10px"] { padding: 10px 14px !important; }
+
+  /* NN/g: Increase spacing between items to prevent misclicks */
+  [style*="gap: 4px"] { gap: 8px !important; }
+  [style*="gap: 6px"] { gap: 8px !important; }
+  [style*="gap: 8px"] { gap: 12px !important; }
+  [style*="gap: 10px"] { gap: 12px !important; }
+
+  /* M3: margin increase for section separation */
+  [style*="margin-bottom: 4px"] { margin-bottom: 8px !important; }
+  [style*="margin-bottom: 6px"] { margin-bottom: 10px !important; }
+  [style*="margin-bottom: 8px"] { margin-bottom: 12px !important; }
+
+  /* ══ SCROLLBAR: thin for mobile — not primary interaction method ══ */
+  ::-webkit-scrollbar {
+    width: 4px !important;
+    height: 4px !important;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 4px !important;
+  }
+  html.light ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* ══ LAYOUT: Hidden desktop-only elements ══ */
+  /* Resize handles: hidden on mobile */
+  [style*="cursor: col-resize"],
+  [data-panel-resize-handle-id] {
+    display: none !important;
+  }
+
+  /* SideNav: completely hidden on mobile (bottom nav replaces) */
+  .pmag-sidenav-expand-fab {
+    display: none !important;
+  }
+
+  /* Panel group resize handles hidden */
+  [data-panel-group-direction] > [data-panel-resize-handle-id] {
+    display: none !important;
+    width: 0 !important;
+  }
+
+  /* ══ GRID LAYOUTS: Single-column for scanability (NN/g) ══ */
+
+  /* ProjectsPage summary cards: 2-col on mobile */
+  .pmag-summary-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* ProjectsPage table view: horizontal scroll with momentum */
+  .pmag-table-scroll {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pmag-table-scroll > div {
+    min-width: 600px;
+  }
+
+  /* Bento grid: single column on mobile */
+  .pmag-bento-grid {
+    grid-template-columns: 1fr !important;
+    max-height: none !important;
+  }
+
+  /* SimulationWorkflow KPI grid: 2 columns on mobile */
+  .pmag-sim-kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* SimulationWorkflow lanes grid: single column */
+  .pmag-sim-lanes-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ══ DIALOGS/MODALS: M3 full-screen or near-full-width ══ */
+  [data-slot="dialog-content"] {
+    max-width: calc(100vw - 1rem) !important;
+    margin: 0.5rem !important;
+    border-radius: 16px !important; /* M3 Large shape */
+  }
+
+  [role="dialog"] > div {
+    max-width: calc(100vw - 1rem) !important;
+  }
+
+  /* Map tooltips: constrain width on mobile */
+  [data-radix-popper-content-wrapper] {
+    max-width: calc(100vw - 2rem) !important;
+  }
+
+  /* ══ M3 BOTTOM NAV — 80dp with safe area ══ */
+  .pmag-mobile-bottom-nav {
+    box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  /* Remove border-radius from full-width mobile elements */
+  .pmag-mobile-no-radius {
+    border-radius: 0 !important;
+  }
+
+  /* ══ PROJECT CARDS: Larger touch targets on mobile ══ */
+  .project-cards-scroll {
+    gap: 10px !important;
+    padding: 4px 0 !important;
+  }
+  .project-cards-scroll > button {
+    min-width: 200px !important;
+    min-height: 72px !important;
+    padding: 12px 14px !important;
+  }
+
+  /* ══ NN/g: Disable hover-dependent UIs on touch ══ */
+  /* Action buttons in alert items — always visible on mobile */
+  .pmag-alert-actions-hover {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* ══ BUTTON HEIGHT: M3 minimum 40dp for filled/outlined buttons ══ */
+  button.pmag-btn-primary,
+  button.pmag-btn-secondary {
+    min-height: 40px !important;
+    padding: 10px 24px !important;
+    border-radius: 20px !important; /* M3 full shape for buttons */
+    font-size: 14px !important; /* M3 Label Large */
+  }
+}
+
+/* ── Touch-specific (coarse pointer) — covers tablets AND phones ── */
+/* NN/g: touch devices need larger targets regardless of viewport */
+@media (pointer: coarse) {
+  /* Prevent iOS zoom on input focus */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* Remove tap highlight globally */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Slider thumb: M3 minimum 48dp touch target */
+  .slider-themed::-webkit-slider-thumb {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .slider-themed::-moz-range-thumb {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* NN/g: All clickable list items need adequate height */
+  [role="button"],
+  [role="option"],
+  [role="tab"],
+  [role="menuitem"] {
+    min-height: 48px;
+  }
+}
+
+/* ── Very narrow mobile (< 400px) ── */
+@media (max-width: 399px) {
+  .pmag-summary-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* M3: even more generous padding on very small screens */
+  [style*="padding: 12px 16px"] { padding: 12px 14px !important; }
+}
+
+/* ── Alert Timeline Item: inline action buttons slide-in animation ── */
+@keyframes pmag-actions-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Alert Bento Item hover actions (legacy — now handled via React state) ── */

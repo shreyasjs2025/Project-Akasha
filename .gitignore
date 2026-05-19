@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+build/
+**/build/
+
+# Local toolchains and downloaded installers
+.tools/
+.start-dev-server.ps1
+*.zip
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Caches
+.vite/
+**/.vite/
+.turbo/
+.parcel-cache/
+.cache/
+
+# Test and coverage output
+coverage/
+**/coverage/
+playwright-report/
+test-results/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
